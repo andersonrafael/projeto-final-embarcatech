@@ -1,0 +1,136 @@
+# Mosquitto MQTT Broker - Configuração Exemplo
+# Arquivo: mosquitto.conf
+# 
+# Para usar este broker com a Plataforma IoT:
+# 1. Instale o Mosquitto: sudo apt-get install mosquitto mosquitto-clients
+# 2. Copie este arquivo para /etc/mosquitto/conf.d/plataforma_iot.conf
+# 3. Reinicie o serviço: sudo systemctl restart mosquitto
+
+# ===========================================
+# CONFIGURAÇÕES BÁSICAS
+# ===========================================
+
+# Porta padrão MQTT
+listener 1883
+protocol mqtt
+
+# Porta MQTT sobre WebSockets (para dashboards web)
+listener 9001
+protocol websockets
+
+# ===========================================
+# SEGURANÇA
+# ===========================================
+
+# Requer autenticação
+allow_anonymous false
+
+# Arquivo de senhas (crie com: mosquitto_passwd -c /etc/mosquitto/passwd usuario)
+password_file /etc/mosquitto/passwd
+
+# ===========================================
+# TLS/SSL (PRODUÇÃO)
+# ===========================================
+
+# Descomente para habilitar TLS
+# listener 8883
+# protocol mqtt
+
+# Certificados (gere com certbot ou openssl)
+# cafile /etc/mosquitto/ca_certificates/ca.crt
+# certfile /etc/mosquitto/certs/server.crt
+# keyfile /etc/mosquitto/certs/server.key
+
+# Versões TLS permitidas
+# tls_version tlsv1.2
+
+# ===========================================
+# CONTROLE DE ACESSO (ACL)
+# ===========================================
+
+# Arquivo de ACL (controle de tópicos por usuário)
+acl_file /etc/mosquitto/acl
+
+# ===========================================
+# PERSISTÊNCIA
+# ===========================================
+
+# Habilita persistência de mensagens
+persistence true
+persistence_location /var/lib/mosquitto/
+
+# Arquivo de persistência
+persistence_file mosquitto.db
+
+# Intervalo de salvamento automático (segundos)
+autosave_interval 1800
+
+# ===========================================
+# LOGGING
+# ===========================================
+
+# Tipos de log
+log_type error
+log_type warning
+log_type notice
+log_type information
+
+# Destino dos logs
+log_dest file /var/log/mosquitto/mosquitto.log
+log_dest stdout
+
+# Timestamp nos logs
+log_timestamp true
+
+# ===========================================
+# PERFORMANCE
+# ===========================================
+
+# Máximo de conexões simultâneas
+max_connections 1000
+
+# Máximo de QoS
+max_qos_allowed 2
+
+# Tamanho máximo de payload (bytes)
+message_size_limit 10485760
+
+# ===========================================
+# EXEMPLO DE ARQUIVO ACL (/etc/mosquitto/acl)
+# ===========================================
+# 
+# # Usuário admin tem acesso total
+# user admin
+# topic readwrite #
+# 
+# # Usuário da plataforma IoT (apenas publicação)
+# user plataforma_iot
+# topic write plataforma/#
+# 
+# # Usuário do dashboard (apenas leitura)
+# user dashboard
+# topic read plataforma/#
+# 
+# ===========================================
+
+# ===========================================
+# COMANDOS ÚTEIS
+# ===========================================
+
+# Criar usuário:
+# sudo mosquitto_passwd -c /etc/mosquitto/passwd usuario
+
+# Adicionar mais usuários:
+# sudo mosquitto_passwd /etc/mosquitto/passwd outro_usuario
+
+# Testar conexão:
+# mosquitto_sub -h localhost -t "plataforma/#" -u usuario -P senha -v
+
+# Publicar manualmente:
+# mosquitto_pub -h localhost -t "plataforma/teste" -m "mensagem" -u usuario -P senha
+
+# Verificar status:
+# sudo systemctl status mosquitto
+
+# Ver logs em tempo real:
+# tail -f /var/log/mosquitto/mosquitto.log
