@@ -252,6 +252,11 @@ mosquitto_sub -h 192.168.1.100 -t "plataforma/#" -v
 4. [VL53L0X Datasheet](https://www.st.com/en/imaging-and-photonics-solutions/vl53l0x.html)
 5. [MQTT Protocol Specification](https://mqtt.org/mqtt-specification/)
 
+videos demostrativos: 
+video 1: https://drive.google.com/file/d/16mrfWZINzeJ3vME8omcu5sLR9TH5kh3e/view?usp=drive_link
+video 2: https://drive.google.com/file/d/1QM-4wkLY13PkV6VKnGWw3AtkANddZqJm/view?usp=drive_link
+
+
 ## 📄 Licença
 
 Este projeto é desenvolvido para fins educacionais como parte do Projeto Final - Fase 2.
